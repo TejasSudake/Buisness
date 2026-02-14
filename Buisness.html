@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Premium WhatsApp Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .form-container {
+            background: #ffffff;
+            padding: 30px;
+            width: 350px;
+            border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #128C7E;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #25D366;
+            box-shadow: 0 0 5px rgba(37, 211, 102, 0.5);
+            outline: none;
+        }
+
+        /* 🔥 Attractive Button */
+        button {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            position: relative;
+            overflow: hidden;
+            transition: 0.4s ease;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        button::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                120deg,
+                rgba(255,255,255,0.3),
+                rgba(255,255,255,0.1),
+                rgba(255,255,255,0.3)
+            );
+            transition: 0.5s;
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Contact Form</h2>
+
+    <form onsubmit="sendToWhatsApp(); return false;">
+        
+        <label>Full Name</label>
+        <input type="text" id="name" required>
+
+        <label>Address</label>
+        <textarea id="address" rows="3" required></textarea>
+
+        <label>Mobile Number</label>
+        <input type="tel" id="mobile" pattern="[0-9]{10}" required>
+
+        <button type="submit">Submit via WhatsApp</button>
+
+    </form>
+</div>
+
+<script>
+function sendToWhatsApp() {
+    var name = document.getElementById("name").value;
+    var address = document.getElementById("address").value;
+    var mobile = document.getElementById("mobile").value;
+
+    var message = "New Form Submission:%0A"
+                + "Name: " + name + "%0A"
+                + "Address: " + address + "%0A"
+                + "Mobile: " + mobile;
+
+    var phoneNumber = "7559302713"; // Example: 
+
+    var url = "https://wa.me/" + 7559302713 + "?text=" + message;
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
